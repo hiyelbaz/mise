@@ -67,16 +67,16 @@ set -Ux MISE_FISH_AUTO_ACTIVATE 0
 
 ## PowerShell {#powershell}
 
-`$PROFILE` is the profile of the current PowerShell host. This creates it if it
+`$$PROFILE.CurrentUserAllHosts` is the profile of any PowerShell host. This creates it if it
 does not exist and adds the activation line once:
 
 ```powershell
-if (-not (Test-Path $PROFILE)) {
-    New-Item -ItemType File -Path $PROFILE -Force | Out-Null
+if (-not (Test-Path $$PROFILE.CurrentUserAllHosts)) {
+    New-Item -ItemType File -Path $$PROFILE.CurrentUserAllHosts -Force | Out-Null
 }
 $activation = '(&mise activate pwsh) | Out-String | Invoke-Expression'
-if (-not (Select-String -Path $PROFILE -SimpleMatch $activation -Quiet)) {
-    Add-Content $PROFILE $activation
+if (-not (Select-String -Path $$PROFILE.CurrentUserAllHosts -SimpleMatch $activation -Quiet)) {
+    Add-Content $$PROFILE.CurrentUserAllHosts $activation
 }
 ```
 
